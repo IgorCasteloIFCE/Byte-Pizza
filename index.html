@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="slice" viewBox="0 0 64 44"><path d="M26 6 58 14 38 40Z" fill="#E9A13B" stroke="#B75D18" stroke-width="2" stroke-linejoin="round"/><path d="M26 6 58 14" stroke="#B75D18" stroke-width="5" stroke-linecap="round"/><circle cx="42" cy="18" r="3.4" fill="#C4160C"/><circle cx="36" cy="28" r="3" fill="#C4160C"/></symbol></svg>
   <header class="navbar">
     <a class="logo" href="#inicio" aria-label="BytePizza — início">
       <svg class="logo__icon" viewBox="0 0 64 44" aria-hidden="true">
@@ -23,12 +24,13 @@
       </svg>
       <span class="logo__text">Byte<em>Pizza</em></span>
     </a>
-    <nav class="menu" aria-label="Navegação principal">
+    <nav class="menu" id="menu" aria-label="Navegação principal">
       <a href="#inicio" class="menu__link is-active">Início</a>
       <a href="#sobre" class="menu__link">Sobre</a>
       <a href="#cardapio" class="menu__link">Cardápio</a>
       <a href="#contato" class="menu__link">Contato</a>
     </nav>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
   </header>
 
   <!-- ============ HERO / INÍCIO ============ -->
@@ -92,10 +94,133 @@
     </div>
   </section>
 
-  <!-- ============ SEÇÕES FUTURAS (design pendente) ============ -->
-  <section id="sobre" class="section" aria-label="Sobre"><!-- About: aguardando design --></section>
-  <section id="cardapio" class="section" aria-label="Cardápio"><!-- Cardápio: aguardando design --></section>
-  <section id="contato" class="section" aria-label="Contato"><!-- Contato: aguardando design --></section>
+  <!-- ============ SOBRE ============ -->
+  <section id="sobre" class="section section--about" aria-labelledby="sobre-titulo">
+    <div class="wrap about">
+      <div class="about__visual reveal" aria-hidden="true">
+        <img class="about__plate" src="./css/assets/hero/prato_madeira.png" alt="">
+        <img class="about__pizza" src="./css/assets/hero/pizza_calabresa.png" alt="">
+      </div>
+      <div class="about__body reveal">
+        <div class="hero__ornament" aria-hidden="true"><span></span><svg><use href="#slice"/></svg><span></span></div>
+        <h2 class="sec-title" id="sobre-titulo">Feita com ingredientes selecionados e muito amor</h2>
+        <p class="sec-text">A BytePizza nasceu de uma ideia simples: pizza boa começa na massa e termina na mesa de quem você gosta. Cada pizza sai do forno com molho caseiro, queijo derretido e borda crocante.</p>
+        <ul class="features">
+          <li class="feature"><strong>Massa artesanal</strong><span>Fermentação lenta, leve por dentro e crocante por fora.</span></li>
+          <li class="feature"><strong>Ingredientes frescos</strong><span>Tomate, queijo e temperos escolhidos todos os dias.</span></li>
+          <li class="feature"><strong>Quentinha até você</strong><span>Saiu do forno, já está a caminho da sua casa.</span></li>
+        </ul>
+        <a class="btn" href="#cardapio">Ver cardápio</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CARDÁPIO ============ -->
+  <section id="cardapio" class="section section--menu" aria-labelledby="cardapio-titulo">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="hero__ornament" aria-hidden="true"><span></span><svg><use href="#slice"/></svg><span></span></div>
+        <h2 class="sec-title" id="cardapio-titulo">Escolha a sua pizza</h2>
+        <p class="sec-text">Três sabores clássicos, sempre no ponto.</p>
+      </div>
+      <div class="cards">
+        <article class="card reveal">
+          <div class="card__img"><img src="./css/assets/hero/pizza_calabresa.png" alt="Pizza de pepperoni" loading="lazy"></div>
+          <h3 class="card__name">Pepperoni</h3>
+          <p class="card__desc">Fatias de pepperoni, cebola, mussarela e orégano.</p>
+          <div class="card__foot"><span class="card__price">R$ 49,90</span><a class="btn btn--sm" href="#contato" data-pedido="Pepperoni">Pedir</a></div>
+        </article>
+        <article class="card reveal">
+          <div class="card__img"><img src="./css/assets/hero/pizza_frango.png" alt="Pizza de frango" loading="lazy"></div>
+          <h3 class="card__name">Frango</h3>
+          <p class="card__desc">Frango desfiado temperado, mussarela e molho da casa.</p>
+          <div class="card__foot"><span class="card__price">R$ 46,90</span><a class="btn btn--sm" href="#contato" data-pedido="Frango">Pedir</a></div>
+        </article>
+        <article class="card reveal">
+          <div class="card__img"><img src="./css/assets/hero/pizza_mussarela.png" alt="Pizza de mussarela" loading="lazy"></div>
+          <h3 class="card__name">Mussarela</h3>
+          <p class="card__desc">Muita mussarela gratinada, molho de tomate e orégano.</p>
+          <div class="card__foot"><span class="card__price">R$ 42,90</span><a class="btn btn--sm" href="#contato" data-pedido="Mussarela">Pedir</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTATO ============ -->
+  <section id="contato" class="section section--contact" aria-labelledby="contato-titulo">
+    <div class="wrap contact">
+      <div class="contact__info reveal">
+        <div class="hero__ornament" aria-hidden="true"><span></span><svg><use href="#slice"/></svg><span></span></div>
+        <h2 class="sec-title" id="contato-titulo">Peça agora, a gente cuida do resto</h2>
+        <dl class="info">
+          <div><dt>Endereço</dt><dd>Rua das Pizzas, 123 — Centro</dd></div>
+          <div><dt>Horário</dt><dd>Todos os dias, das 18h às 23h30</dd></div>
+          <div><dt>WhatsApp</dt><dd><a href="https://wa.me/5585984742277">(85) 98474-2277</a></dd></div>
+          <div><dt>Instagram</dt><dd><a href="https://instagram.com/bytepizza">@bytepizza</a></dd></div>
+        </dl>
+      </div>
+      <form class="form reveal" id="pedidoForm" novalidate>
+        <label for="nome">Seu nome</label>
+        <input id="nome" name="nome" type="text" autocomplete="name" required>
+
+        <fieldset><legend>Sabor</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="sabor" value="Pepperoni" checked><span>Pepperoni</span></label>
+            <label class="chip"><input type="radio" name="sabor" value="Frango"><span>Frango</span></label>
+            <label class="chip"><input type="radio" name="sabor" value="Mussarela"><span>Mussarela</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset><legend>Tamanho</legend>
+          <div class="chips chips--size">
+            <label class="chip"><input type="radio" name="tamanho" value="P"><span><b>P</b><small>4 fatias</small></span></label>
+            <label class="chip"><input type="radio" name="tamanho" value="M" checked><span><b>M</b><small>6 fatias</small></span></label>
+            <label class="chip"><input type="radio" name="tamanho" value="G"><span><b>G</b><small>8 fatias</small></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset><legend>Borda</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="borda" value="Tradicional" data-price="0" checked><span>Tradicional<small>grátis</small></span></label>
+            <label class="chip"><input type="radio" name="borda" value="Catupiry" data-price="8"><span>Catupiry<small>+ R$ 8,00</small></span></label>
+            <label class="chip"><input type="radio" name="borda" value="Cheddar" data-price="8"><span>Cheddar<small>+ R$ 8,00</small></span></label>
+            <label class="chip"><input type="radio" name="borda" value="Chocolate" data-price="10"><span>Chocolate<small>+ R$ 10,00</small></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset><legend>Adicionais</legend>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" name="extra" value="Bacon" data-price="5"><span>Bacon<small>+ R$ 5,00</small></span></label>
+            <label class="chip"><input type="checkbox" name="extra" value="Queijo extra" data-price="5"><span>Queijo extra<small>+ R$ 5,00</small></span></label>
+            <label class="chip"><input type="checkbox" name="extra" value="Cebola" data-price="3"><span>Cebola<small>+ R$ 3,00</small></span></label>
+            <label class="chip"><input type="checkbox" name="extra" value="Azeitona" data-price="3"><span>Azeitona<small>+ R$ 3,00</small></span></label>
+            <label class="chip"><input type="checkbox" name="extra" value="Milho" data-price="3"><span>Milho<small>+ R$ 3,00</small></span></label>
+          </div>
+        </fieldset>
+
+        <div class="qty">
+          <span id="qtyLabel">Quantidade</span>
+          <div class="qty__ctrl" role="group" aria-labelledby="qtyLabel">
+            <button type="button" id="qtyMinus" aria-label="Diminuir quantidade">−</button>
+            <output id="qty" aria-live="polite">1</output>
+            <button type="button" id="qtyPlus" aria-label="Aumentar quantidade">+</button>
+          </div>
+        </div>
+
+        <label for="obs">Observações <small>(opcional)</small></label>
+        <textarea id="obs" name="obs" rows="2" placeholder="Ex.: sem orégano, entregar no portão"></textarea>
+
+        <div class="summary" aria-live="polite">
+          <ul id="sumList"></ul>
+          <div class="summary__total"><span>Total estimado</span><strong id="sumTotal">R$ 0,00</strong></div>
+        </div>
+
+        <p class="form__error" id="formError" role="alert" hidden>Digite seu nome para enviar o pedido.</p>
+        <button class="btn" type="submit">Enviar pedido pelo WhatsApp</button>
+      </form>
+    </div>
+    <p class="footer">© 2026 BytePizza. Sabor que conquista!</p>
+  </section>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="./js/animation.js"></script>
